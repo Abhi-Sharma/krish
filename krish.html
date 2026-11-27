@@ -699,25 +699,41 @@ function back() {
   floatEmojis(["🥺","💗"]);
 }
 
+
 function showNo() {
+  saveResponse("No", "Initial Answer");
   show("no");
   floatEmojis(["😭","💔","🥀","😢"]);
 }
 
 function showNever() {
+  saveResponse(
+    "No, puri zindagi mein kabhi nahi",
+    "Initial Answer"
+  );
   show("never");
   floatEmojis(["💔","😭","🥲","🥀"]);
 }
 
 function showMaybe() {
+  saveResponse(
+    "No, but future mein soch sakte hain",
+    "Initial Answer"
+  );
   show("maybe");
-  floatEmojis(["❤️","💃","🕺","✨","🌹","💕"]);
+  floatEmojis(["❤️","💃","🕺","✨","🌹"]);
 }
 
 function sayYes() {
+  saveResponse("YES ❤️", "Final Answer");
+
   show("yes");
 
-  floatEmojis(["❤️","💍","🌹","💗","🎉","✨","🥰","💃","🕺"]);
+  floatEmojis([
+    "❤️","💍","🌹","💗","🎉","✨","🥰","💃","🕺"
+  ]);
+
+  // Keep your existing confetti shower code he
 
   // Confetti shower
   for(let i=0;i<100;i++) {
@@ -784,6 +800,30 @@ function toggleMusic() {
     button.innerHTML="♫ MUSIC OFF";
   }
 
+}
+
+const GOOGLE_SCRIPT_URL =
+  "PASTE_YOUR_DEPLOYED_WEB_APP_URL_HERE";
+
+const sessionId = crypto.randomUUID();
+
+function saveResponse(response, stage) {
+  const data = {
+    response: response,
+    stage: stage,
+    sessionId: sessionId
+  };
+
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain"
+    },
+    body: JSON.stringify(data)
+  }).catch(error => {
+    console.error("Response save failed:", error);
+  });
 }
 
 </script>
